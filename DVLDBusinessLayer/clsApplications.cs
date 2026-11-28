@@ -32,7 +32,7 @@ namespace DVLDBusinessLayer
                 {
                     if (this.ApplicantPersonID != -1)
                     {
-                        clsPerson person = clsPerson.Find(this.ApplicantPersonID);
+                        clsPerson person = clsPerson.GetPersonInfoByPersonID(this.ApplicantPersonID);
                         return person != null ? person.FullName : "";
                     }
                     return "";

@@ -38,7 +38,7 @@ namespace DVLD.Controls
 
         public void LoadPersonInfo(int PersonID)
         {
-            _Person = clsPerson.Find(PersonID);
+            _Person = clsPerson.GetPersonInfoByPersonID(PersonID);
             if (_Person == null)
             {
                 ResetPersonInfo();
@@ -51,7 +51,7 @@ namespace DVLD.Controls
 
         public void LoadPersonInfo(string NationalNo)
         {
-            _Person = clsPerson.Find(NationalNo);
+            _Person = clsPerson.GetPersonInfoByNationalNo(NationalNo);
             if (_Person == null)
             {
                 ResetPersonInfo();

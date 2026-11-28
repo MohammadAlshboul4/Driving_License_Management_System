@@ -206,7 +206,7 @@ namespace DVLD
         private void tsmDelete_Click(object sender, EventArgs e)
         {
             int personID = Convert.ToInt32(dgvPeople.SelectedRows[0].Cells["_PersonID"].Value);
-            PersonInfo = clsPerson.Find(personID);
+            PersonInfo = clsPerson.GetPersonInfoByPersonID(personID);
 
             if (PersonInfo == null)
             {

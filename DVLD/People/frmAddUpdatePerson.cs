@@ -59,7 +59,7 @@ namespace DVLD
 
         private void _LoadData()
         {
-            _Person = clsPerson.Find(_PersonID);
+            _Person = clsPerson.GetPersonInfoByPersonID(_PersonID);
 
             if (_Person == null)
             {

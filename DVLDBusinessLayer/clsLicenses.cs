@@ -68,7 +68,7 @@ namespace DVLDBusinessLayer
             Mode = enMode.Update;
         }
 
-        public static clsLicenses Find(int LicenseID)
+        public static clsLicenses FindLicenseByLicenseID(int LicenseID)
         {
             int applicationID = -1;
             int driverID = -1;
@@ -81,7 +81,35 @@ namespace DVLDBusinessLayer
             byte issueReason = 0;
             int createdByUserID = -1;
 
-            bool isFound = clsLicensesData.GetLicenseInfoByID(LicenseID, ref applicationID, ref driverID,
+            bool isFound = clsLicensesData.GetLicenseInfoByLicenseID(LicenseID, ref applicationID, ref driverID,
+                ref licenseClass, ref issueDate, ref expirationDate, ref notes,
+                ref paidFees, ref isActive, ref issueReason, ref createdByUserID);
+
+            if (isFound)
+            {
+                return new clsLicenses(LicenseID, applicationID, driverID, licenseClass,
+                    issueDate, expirationDate, notes, paidFees, isActive, issueReason, createdByUserID);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static clsLicenses FindLicenseByApplicationID(int applicationID)
+        {
+            int LicenseID = -1;
+            int driverID = -1;
+            int licenseClass = -1;
+            DateTime issueDate = DateTime.Now;
+            DateTime expirationDate = DateTime.Now;
+            string notes = string.Empty;
+            decimal paidFees = 0;
+            bool isActive = true;
+            byte issueReason = 0;
+            int createdByUserID = -1;
+
+            bool isFound = clsLicensesData.GetLicenseInfoByApplicationID(applicationID, ref LicenseID, ref driverID,
                 ref licenseClass, ref issueDate, ref expirationDate, ref notes,
                 ref paidFees, ref isActive, ref issueReason, ref createdByUserID);
 

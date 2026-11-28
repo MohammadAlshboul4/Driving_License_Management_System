@@ -11,7 +11,7 @@ using System.Data.SqlClient;
     {
         public class clsLicensesData
         {
-            public static bool GetLicenseInfoByID(int LicenseID, ref int ApplicationID, ref int DriverID,
+            public static bool GetLicenseInfoByLicenseID(int LicenseID, ref int ApplicationID, ref int DriverID,
                 ref int LicenseClass, ref DateTime IssueDate, ref DateTime ExpirationDate,
                 ref string Notes, ref decimal PaidFees, ref bool IsActive, ref byte IssueReason, ref int CreatedByUserID)
             {
@@ -58,7 +58,55 @@ using System.Data.SqlClient;
                 return isFound;
             }
 
-            public static int AddNewLicense(int ApplicationID, int DriverID, int LicenseClass,
+
+        public static bool GetLicenseInfoByApplicationID( int ApplicationID,ref int LicenseID,  ref int DriverID,
+               ref int LicenseClass, ref DateTime IssueDate, ref DateTime ExpirationDate,
+               ref string Notes, ref decimal PaidFees, ref bool IsActive, ref byte IssueReason, ref int CreatedByUserID)
+        {
+            bool isFound = false;
+
+            string query = "SELECT * FROM Licenses WHERE ApplicationID = @ApplicationID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+
+                            LicenseID = (int)reader["LicenseID"];
+                            DriverID = (int)reader["DriverID"];
+                            LicenseClass = (int)reader["LicenseClass"];
+                            IssueDate = (DateTime)reader["IssueDate"];
+                            ExpirationDate = (DateTime)reader["ExpirationDate"];
+
+                            // Handle nullable Notes field
+                            Notes = reader["Notes"] != DBNull.Value ? (string)reader["Notes"] : string.Empty;
+
+                            PaidFees = Convert.ToDecimal(reader["PaidFees"]);
+                            IsActive = (bool)reader["IsActive"];
+                            IssueReason = (byte)reader["IssueReason"];
+                            CreatedByUserID = (int)reader["CreatedByUserID"];
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    isFound = false;
+                }
+            }
+
+            return isFound;
+        }
+
+        public static int AddNewLicense(int ApplicationID, int DriverID, int LicenseClass,
                 DateTime IssueDate, DateTime ExpirationDate, string Notes,
                 decimal PaidFees, bool IsActive, byte IssueReason, int CreatedByUserID)
             {

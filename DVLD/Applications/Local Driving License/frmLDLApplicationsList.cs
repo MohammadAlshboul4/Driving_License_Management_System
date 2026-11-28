@@ -1,4 +1,5 @@
-﻿using DVLD.Licenses.Local_Licenses;
+﻿using DVLD.Licenses;
+using DVLD.Licenses.Local_Licenses;
 using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
@@ -400,6 +401,14 @@ namespace DVLD
             _RefreshLDLApplicationList();
         }
 
+        private void tsmShowLicense_Click(object sender, EventArgs e)
+        {
+            int ldlApplicationID = Convert.ToInt32(dgvLDLApplications.SelectedRows[0].Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(ldlApplicationID); 
+            frm.ShowDialog();
 
+            _RefreshLDLApplicationList();
+
+        }
     }
 }

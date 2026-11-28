@@ -43,7 +43,7 @@ namespace DVLD.Licenses.Local_Licenses
 
             if (_CurrentLDLApplication == null)
             {
-                MessageBox.Show("Didnt Find LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Didnt FindLicenseByLicenseID LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -53,7 +53,7 @@ namespace DVLD.Licenses.Local_Licenses
 
             if (_CurrentLicenseClasses == null)
             {
-                MessageBox.Show("Didnt Find LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Didnt FindLicenseByLicenseID LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -63,7 +63,7 @@ namespace DVLD.Licenses.Local_Licenses
 
             if (_CurrentApplicationsType == null)
             {
-                MessageBox.Show("Didnt Find ApplicationsType!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Didnt FindLicenseByLicenseID ApplicationsType!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

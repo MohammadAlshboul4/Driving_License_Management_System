@@ -128,7 +128,7 @@ namespace DVLDBusinessLayer
         }
 
 
-        public static clsPerson Find(int PersonID)
+        public static clsPerson GetPersonInfoByPersonID(int PersonID)
         {
             string NationalNo = "", FirstName = "", SecondName = "",
             ThirdName = "", LastName = "", Address = "", Phone = "",
@@ -154,7 +154,7 @@ namespace DVLDBusinessLayer
 
        
 
-        public static clsPerson Find(string nationalNo)
+        public static clsPerson GetPersonInfoByNationalNo(string nationalNo)
         {
             string  FirstName = "", SecondName = "", ThirdName = "", LastName = "", Address = "", Phone = "", Email = "", ImagePath = "";
             DateTime DateOfBirth = DateTime.Now;

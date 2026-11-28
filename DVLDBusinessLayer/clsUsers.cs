@@ -24,7 +24,7 @@ namespace DVLDBusinessLayer
             {
                 if (_PersonInfo == null && this.PersonID != -1)
                 {
-                    _PersonInfo = clsPerson.Find(this.PersonID);
+                    _PersonInfo = clsPerson.GetPersonInfoByPersonID(this.PersonID);
                 }
 
                 return _PersonInfo;
@@ -82,7 +82,7 @@ namespace DVLDBusinessLayer
                 UserName = username,
                 Password = password,
                 IsActive = isActive,       // ✅ no redundant ternary
-                _PersonInfo = clsPerson.Find(personID),
+                _PersonInfo = clsPerson.GetPersonInfoByPersonID(personID),
                 Mode = enMode.Update       // ✅ user exists in DB
             };
 
