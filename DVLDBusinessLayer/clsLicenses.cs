@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccessLayer;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -66,6 +67,22 @@ namespace DVLDBusinessLayer
             this.CreatedByUserID = createdByUserID;
 
             Mode = enMode.Update;
+        }
+
+
+        public static DataTable GetAllLicenses()
+        {
+            return clsLicensesData.GetAllLicenses();
+        }
+
+        public static DataTable GetDriverLicensesByDriverID(int DriverID)
+        {
+            return clsLicensesData.GetDriverLicensesByDriverID(DriverID);
+        }
+
+        public static DataTable GetDriverLicensesByApplicationID(int ApplicationID)
+        {
+            return clsLicensesData.GetDriverLicensesByApplicationID(ApplicationID);
         }
 
         public static clsLicenses FindLicenseByLicenseID(int LicenseID)

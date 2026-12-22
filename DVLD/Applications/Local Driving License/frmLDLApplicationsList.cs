@@ -398,11 +398,14 @@ namespace DVLD
                 tsmCancelApplication.Enabled = false;
                 tsmScheduleTest.Enabled = false;
                 tsmIssueLicnese.Enabled = false;
+                tsmShowLicense.Enabled = true;
+                tsmShowPersonLicenseHistroy.Enabled = true;
 
             }
             else
             {
                 tsmShowLicense.Enabled = false;
+
             }
 
         }
@@ -423,6 +426,20 @@ namespace DVLD
             frm.ShowDialog();
 
             _RefreshLDLApplicationList();
+
+        }
+
+        private void tsmShowPersonHistroy_Click(object sender, EventArgs e)
+        {
+            int ldlApplicationID = Convert.ToInt32(dgvLDLApplications.SelectedRows[0].Cells["LocalDrivingLicenseApplicationID"].Value);
+            frmLicenseHistory frm = new frmLicenseHistory(ldlApplicationID);
+            frm.ShowDialog();
+
+            _RefreshLDLApplicationList();
+        }
+
+        private void tsmEditApplication_Click(object sender, EventArgs e)
+        {
 
         }
     }

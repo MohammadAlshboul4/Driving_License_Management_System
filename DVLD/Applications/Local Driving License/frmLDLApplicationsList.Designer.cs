@@ -46,7 +46,7 @@
             this.scheduleStreetTestToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmIssueLicnese = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmShowLicense = new System.Windows.Forms.ToolStripMenuItem();
-            this.tsmShowPersonHistroy = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmShowPersonLicenseHistroy = new System.Windows.Forms.ToolStripMenuItem();
             this.txtFilterBy = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
@@ -124,9 +124,9 @@
             this.tsmScheduleTest,
             this.tsmIssueLicnese,
             this.tsmShowLicense,
-            this.tsmShowPersonHistroy});
+            this.tsmShowPersonLicenseHistroy});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 308);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 330);
             this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // showApplicationDetToolStripMenuItem
@@ -145,6 +145,7 @@
             this.tsmEditApplication.Name = "tsmEditApplication";
             this.tsmEditApplication.Size = new System.Drawing.Size(261, 38);
             this.tsmEditApplication.Text = "Edit Application";
+            this.tsmEditApplication.Click += new System.EventHandler(this.tsmEditApplication_Click);
             // 
             // tsmDeleteApplication
             // 
@@ -222,13 +223,14 @@
             this.tsmShowLicense.Text = "Show License";
             this.tsmShowLicense.Click += new System.EventHandler(this.tsmShowLicense_Click);
             // 
-            // tsmShowPersonHistroy
+            // tsmShowPersonLicenseHistroy
             // 
-            this.tsmShowPersonHistroy.Image = ((System.Drawing.Image)(resources.GetObject("tsmShowPersonHistroy.Image")));
-            this.tsmShowPersonHistroy.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.tsmShowPersonHistroy.Name = "tsmShowPersonHistroy";
-            this.tsmShowPersonHistroy.Size = new System.Drawing.Size(261, 38);
-            this.tsmShowPersonHistroy.Text = "Show Person License Histroy";
+            this.tsmShowPersonLicenseHistroy.Image = ((System.Drawing.Image)(resources.GetObject("tsmShowPersonLicenseHistroy.Image")));
+            this.tsmShowPersonLicenseHistroy.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.tsmShowPersonLicenseHistroy.Name = "tsmShowPersonLicenseHistroy";
+            this.tsmShowPersonLicenseHistroy.Size = new System.Drawing.Size(261, 38);
+            this.tsmShowPersonLicenseHistroy.Text = "Show Person License Histroy";
+            this.tsmShowPersonLicenseHistroy.Click += new System.EventHandler(this.tsmShowPersonHistroy_Click);
             // 
             // txtFilterBy
             // 
@@ -369,7 +371,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmScheduleTest;
         private System.Windows.Forms.ToolStripMenuItem tsmIssueLicnese;
         private System.Windows.Forms.ToolStripMenuItem tsmShowLicense;
-        private System.Windows.Forms.ToolStripMenuItem tsmShowPersonHistroy;
+        private System.Windows.Forms.ToolStripMenuItem tsmShowPersonLicenseHistroy;
         private System.Windows.Forms.ToolStripMenuItem scheduleVisionTestToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem scheduleWrittenTestToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem scheduleStreetTestToolStripMenuItem;

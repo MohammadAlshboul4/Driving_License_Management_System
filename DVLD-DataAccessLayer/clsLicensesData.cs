@@ -11,7 +11,119 @@ using System.Data.SqlClient;
     {
         public class clsLicensesData
         {
-            public static bool GetLicenseInfoByLicenseID(int LicenseID, ref int ApplicationID, ref int DriverID,
+
+        public static DataTable GetAllLicenses()
+        {
+            DataTable dt = new DataTable();
+
+            string query = "SELECT * FROM Licenses ORDER BY LicenseID DESC";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log or handle exception as needed
+                }
+            }
+
+            return dt;
+        }
+
+        public static DataTable GetDriverLicensesByDriverID(int DriverID)
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"SELECT Licenses.LicenseID,
+                            Licenses.ApplicationID,
+                            LicenseClasses.ClassName,
+                            Licenses.IssueDate,
+                            Licenses.ExpirationDate,
+                            Licenses.IsActive
+                     FROM Licenses
+                     INNER JOIN LicenseClasses ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+                     WHERE Licenses.DriverID = @DriverID
+                     ORDER BY Licenses.IsActive DESC, Licenses.LicenseID DESC";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@DriverID", DriverID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log or handle exception as needed
+                }
+            }
+
+            return dt;
+        }
+
+        public static DataTable GetDriverLicensesByApplicationID(int ApplicationID)
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"SELECT Licenses.LicenseID,
+                            Licenses.ApplicationID,
+                            LicenseClasses.ClassName,
+                            Licenses.IssueDate,
+                            Licenses.ExpirationDate,
+                            Licenses.IsActive
+                     FROM Licenses
+                     INNER JOIN LicenseClasses ON Licenses.LicenseClass = LicenseClasses.LicenseClassID
+                     WHERE Licenses.ApplicationID = @ApplicationID
+                     ORDER BY Licenses.IsActive DESC, Licenses.LicenseID DESC";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log or handle exception as needed
+                }
+            }
+
+            return dt;
+        }
+
+
+
+        public static bool GetLicenseInfoByLicenseID(int LicenseID, ref int ApplicationID, ref int DriverID,
                 ref int LicenseClass, ref DateTime IssueDate, ref DateTime ExpirationDate,
                 ref string Notes, ref decimal PaidFees, ref bool IsActive, ref byte IssueReason, ref int CreatedByUserID)
             {
