@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DVLD.Classes;
+using DVLD.Drivers;
 using DVLD.Users;
 
 namespace DVLD
@@ -73,6 +74,12 @@ namespace DVLD
         private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmLDLApplicationsList frm = new frmLDLApplicationsList();
+            frm.ShowDialog(this);
+        }
+
+        private void drviersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListDrivers frm = new frmListDrivers();
             frm.ShowDialog(this);
         }
     }

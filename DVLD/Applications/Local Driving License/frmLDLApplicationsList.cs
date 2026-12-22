@@ -438,9 +438,5 @@ namespace DVLD
             _RefreshLDLApplicationList();
         }
 
-        private void tsmEditApplication_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
