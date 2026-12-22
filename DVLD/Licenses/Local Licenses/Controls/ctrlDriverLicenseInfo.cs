@@ -37,7 +37,7 @@ namespace DVLD.Licenses.Controls
 
             if (_CurrentLDLApplication == null)
             {
-                MessageBox.Show("Didnt find LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Didnt find LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -47,7 +47,7 @@ namespace DVLD.Licenses.Controls
 
             if (_CurrentLicenseClasses == null)
             {
-                MessageBox.Show("Didnt find LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Didnt find LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -57,7 +57,7 @@ namespace DVLD.Licenses.Controls
 
             if (_CurrentLicense == null)
             {
-                MessageBox.Show("Didnt find License!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Didnt find License!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -67,7 +67,7 @@ namespace DVLD.Licenses.Controls
 
             if (_CurrentPerson == null)
             {
-                MessageBox.Show("Didnt find Person!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Didnt find Person!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 

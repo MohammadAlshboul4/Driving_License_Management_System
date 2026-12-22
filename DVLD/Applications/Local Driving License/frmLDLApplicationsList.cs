@@ -300,6 +300,8 @@ namespace DVLD
             {
                 scheduleWrittenTestToolStripMenuItem.Enabled = false;
                 scheduleStreetTestToolStripMenuItem.Enabled = false;
+                FinalTestPassed = false;
+
             }
 
             if (_CurrentclsTestAppointments != null)
@@ -312,11 +314,15 @@ namespace DVLD
                     {
                         scheduleVisionTestToolStripMenuItem.Enabled = false;
                         scheduleWrittenTestToolStripMenuItem.Enabled = true;
+                        FinalTestPassed = false;
+
                     }
                     else
                     {
                         scheduleWrittenTestToolStripMenuItem.Enabled = false;
                         scheduleStreetTestToolStripMenuItem.Enabled = false;
+                        FinalTestPassed = false;
+
                     }
                 }
 
@@ -326,12 +332,16 @@ namespace DVLD
                     {
                         scheduleWrittenTestToolStripMenuItem.Enabled = false;
                         scheduleVisionTestToolStripMenuItem.Enabled = false;
+                        FinalTestPassed = false;
+
 
                     }
                     else
                     {
                         scheduleVisionTestToolStripMenuItem.Enabled = false;
                         scheduleStreetTestToolStripMenuItem.Enabled = false;
+                        FinalTestPassed = false;
+
                     }
                 }
 
@@ -348,6 +358,7 @@ namespace DVLD
                     {
                         scheduleVisionTestToolStripMenuItem.Enabled = false;
                         scheduleWrittenTestToolStripMenuItem.Enabled = false;
+                        FinalTestPassed = false;
 
                     }
                 }
@@ -372,7 +383,6 @@ namespace DVLD
             {
                 tsmScheduleTest.Enabled = true;
                 tsmIssueLicnese.Enabled = false;
-
             }
 
             int ldlApplicationID = Convert.ToInt32(dgvLDLApplications.SelectedRows[0].Cells["LocalDrivingLicenseApplicationID"].Value);
@@ -390,6 +400,11 @@ namespace DVLD
                 tsmIssueLicnese.Enabled = false;
 
             }
+            else
+            {
+                tsmShowLicense.Enabled = false;
+            }
+
         }
 
         private void issueDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)

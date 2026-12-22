@@ -126,7 +126,7 @@
             this.tsmShowLicense,
             this.tsmShowPersonHistroy});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 330);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(262, 308);
             this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // showApplicationDetToolStripMenuItem
