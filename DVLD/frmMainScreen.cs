@@ -82,5 +82,11 @@ namespace DVLD
             frmListDrivers frm = new frmListDrivers();
             frm.ShowDialog(this);
         }
+
+        private void retakeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmLDLApplicationsList frm = new frmLDLApplicationsList();
+            frm.ShowDialog(this);
+        }
     }
 }

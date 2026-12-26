@@ -46,12 +46,12 @@
             this.manageApplicationsTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageTestTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.msPeople = new System.Windows.Forms.ToolStripMenuItem();
+            this.drviersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.accountSettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.currentUserInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changePasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.drviersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -156,6 +156,7 @@
             this.retakeTestToolStripMenuItem.Name = "retakeTestToolStripMenuItem";
             this.retakeTestToolStripMenuItem.Size = new System.Drawing.Size(312, 38);
             this.retakeTestToolStripMenuItem.Text = "Retake Test";
+            this.retakeTestToolStripMenuItem.Click += new System.EventHandler(this.retakeTestToolStripMenuItem_Click);
             // 
             // manageApplicationsToolStripMenuItem
             // 
@@ -223,6 +224,16 @@
             this.msPeople.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.msPeople.Click += new System.EventHandler(this.msPeople_Click);
             // 
+            // drviersToolStripMenuItem
+            // 
+            this.drviersToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.drviersToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("drviersToolStripMenuItem.Image")));
+            this.drviersToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.drviersToolStripMenuItem.Name = "drviersToolStripMenuItem";
+            this.drviersToolStripMenuItem.Size = new System.Drawing.Size(124, 68);
+            this.drviersToolStripMenuItem.Text = "Drviers";
+            this.drviersToolStripMenuItem.Click += new System.EventHandler(this.drviersToolStripMenuItem_Click);
+            // 
             // usersToolStripMenuItem
             // 
             this.usersToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -272,16 +283,6 @@
             this.signOutToolStripMenuItem.Size = new System.Drawing.Size(188, 38);
             this.signOutToolStripMenuItem.Text = "Sign Out";
             this.signOutToolStripMenuItem.Click += new System.EventHandler(this.signOutToolStripMenuItem_Click);
-            // 
-            // drviersToolStripMenuItem
-            // 
-            this.drviersToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.drviersToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("drviersToolStripMenuItem.Image")));
-            this.drviersToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.drviersToolStripMenuItem.Name = "drviersToolStripMenuItem";
-            this.drviersToolStripMenuItem.Size = new System.Drawing.Size(124, 68);
-            this.drviersToolStripMenuItem.Text = "Drviers";
-            this.drviersToolStripMenuItem.Click += new System.EventHandler(this.drviersToolStripMenuItem_Click);
             // 
             // frmMainScreen
             // 
