@@ -308,6 +308,14 @@ namespace DVLD
             {
                 _CurrentclsTests = clsTests.FindLastTestByAppointmentID(_CurrentclsTestAppointments.TestAppointmentID);
 
+                if (_CurrentclsTests == null)
+                {
+                    scheduleVisionTestToolStripMenuItem.Enabled = true;
+                    scheduleWrittenTestToolStripMenuItem.Enabled = false;
+                    scheduleStreetTestToolStripMenuItem.Enabled = false;
+                    FinalTestPassed = false;
+                }
+
                 if (_CurrentclsTestAppointments.TestTypeID == (int)enTestType.VisionTest)
                 {
                     if (_CurrentclsTests != null && _CurrentclsTests.TestResult == true)
