@@ -397,9 +397,9 @@ namespace DVLD
 
             _CurrentLDLApplication = clsLDLApplications.FindLDLApplicationDataByLDLAppID(ldlApplicationID);
 
-            bool DoesLicensesExist = clsLicenses.IsLicenseExistByApplicationID(_CurrentLDLApplication.ApplicationID);
+            bool DoesLicensesExist = _CurrentLDLApplication.IsLicenseIssued();
 
-            if( DoesLicensesExist == true )
+            if ( DoesLicensesExist == true )
             {
                 tsmEditApplication.Enabled = false;
                 tsmDeleteApplication.Enabled = false;

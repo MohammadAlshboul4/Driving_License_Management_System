@@ -15,15 +15,8 @@ namespace DVLD.Licenses.Local_Licenses
 {
     public partial class frmIssueDriverLicenseFirstTime : Form
     {
-        public enum enMode { AddNew = 0, Update = 1 }
-        public enMode Mode = enMode.AddNew;
-        int _LDLApplicationID = -1;
-        clsDrivers _NewDriver;
-        clsLicenses _NewLicenses;
-        clsLicenseClasses _CurrentLicenseClasses;
-        clsLDLApplications _CurrentLDLApplication;
-
-        clsApplicationsType _CurrentApplicationsType;
+        private int _LDLApplicationID = -1;
+        private clsLDLApplications _CurrentLDLApplication;
 
         public frmIssueDriverLicenseFirstTime(int LDLApplicationID)
         {
@@ -36,99 +29,51 @@ namespace DVLD.Licenses.Local_Licenses
             this.Close();
         }
 
-        
-        void LoadData()
+        private void frmIssueDriverLicenseFirstTime_Load(object sender, EventArgs e)
         {
+            txtNotes.Focus();
             _CurrentLDLApplication = clsLDLApplications.FindLDLApplicationDataByLDLAppID(_LDLApplicationID);
 
             if (_CurrentLDLApplication == null)
             {
-                MessageBox.Show("Didnt FindLicenseByLicenseID LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No Application with ID = " + _LDLApplicationID.ToString(), "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
                 return;
             }
 
-            /////
-
-            _CurrentLicenseClasses = clsLicenseClasses.FindByID(_CurrentLDLApplication.LicenseClassID);
-
-            if (_CurrentLicenseClasses == null)
+            if (!_CurrentLDLApplication.PassedAllTests())
             {
-                MessageBox.Show("Didnt FindLicenseByLicenseID LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Person Should Pass All Tests First.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
                 return;
             }
 
-            /////
-
-            _CurrentApplicationsType = clsApplicationsType.FindApplicationTypeInfo(_CurrentLDLApplication.ApplicationTypeID);
-
-            if (_CurrentApplicationsType == null)
+            int LicenseID = _CurrentLDLApplication.GetActiveLicenseID();
+            if (LicenseID != -1)
             {
-                MessageBox.Show("Didnt FindLicenseByLicenseID ApplicationsType!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Person already has License before with License ID = " + LicenseID.ToString(), "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
                 return;
             }
 
-            /////
-
-            _NewLicenses = new clsLicenses();
-
-        }
-
-        private void frmIssueDriverLicenseFirstTime_Load(object sender, EventArgs e)
-        {
-            LoadData();
             ctrlLocalDrivingLicenseApplicationInfo1.LoadApplicationInfoByLocalDrivingAppID(_LDLApplicationID);
-
-           
-
         }
 
         private void btnIssueLicense_Click(object sender, EventArgs e)
         {
+            int LicenseID = _CurrentLDLApplication.IssueLicenseForTheFirstTime(txtNotes.Text.Trim(), clsGlobal._CurrentUser.UserID);
 
-            _NewDriver = clsDrivers.FindByPersonID(_CurrentLDLApplication.ApplicantPersonID);
-
-            if (_NewDriver == null)
+            if (LicenseID != -1)
             {
-                _NewDriver = new clsDrivers();
-                _NewDriver.PersonID = _CurrentLDLApplication.ApplicantPersonID;
-                _NewDriver.CreatedByUserID = clsGlobal._CurrentUser.UserID;
-                _NewDriver.CreatedDate = DateTime.Now;
+                MessageBox.Show($"License Issued Successfully with License ID = {LicenseID}",
+                    "Succeeded", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                if (!_NewDriver.Save())
-                {
-                    MessageBox.Show("Failed To Save Driver", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-            }
-
-            _NewLicenses.ApplicationID = _CurrentLDLApplication.ApplicationID;
-            _NewLicenses.DriverID = _NewDriver.DriverID;
-            _NewLicenses.LicenseClass = _CurrentLDLApplication.LicenseClassID;
-
-            DateTime issueDate = DateTime.Now;
-            _NewLicenses.IssueDate = issueDate;
-            _NewLicenses.ExpirationDate = issueDate.AddYears(_CurrentLicenseClasses.DefaultValidityLength);
-
-            _NewLicenses.Notes = txtNotes.Text;
-            _NewLicenses.PaidFees = _CurrentLicenseClasses.ClassFees; 
-            _NewLicenses.IsActive = true;
-            _NewLicenses.IssueReason = (byte)clsLicenses.enIssueReason.FirstTime;
-            _NewLicenses.CreatedByUserID = clsGlobal._CurrentUser.UserID;
-
-           
-            if (_NewLicenses.Save())
-            {
-                int LicenseID = _NewLicenses.LicenseID;
-                _CurrentLDLApplication.SetComplete();
-
-                MessageBox.Show($"License issued Successfully with LicenseID = {LicenseID}", "Succeeded",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                this.Close(); 
+                this.Close();
             }
             else
             {
-                MessageBox.Show("Failed To Save License", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("License Was not Issued!",
+                    "Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

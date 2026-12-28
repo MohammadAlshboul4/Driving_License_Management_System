@@ -379,6 +379,42 @@ using System.Data.SqlClient;
             }
 
 
+        public static int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID)
+        {
+            int LicenseID = -1;
+
+            string query = @"SELECT Licenses.LicenseID
+                     FROM Licenses INNER JOIN
+                          Drivers ON Licenses.DriverID = Drivers.DriverID
+                     WHERE Licenses.LicenseClass = @LicenseClass
+                       AND Drivers.PersonID = @PersonID
+                       AND IsActive = 1;";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@PersonID", PersonID);
+                command.Parameters.AddWithValue("@LicenseClass", LicenseClassID);
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result != null && int.TryParse(result.ToString(), out int foundID))
+                    {
+                        LicenseID = foundID;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Log error if needed
+                }
+            }
+
+            return LicenseID;
         }
+
+    }
     }
 

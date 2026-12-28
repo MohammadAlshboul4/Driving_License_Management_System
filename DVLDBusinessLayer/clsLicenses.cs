@@ -146,6 +146,11 @@ namespace DVLDBusinessLayer
             return clsLicensesData.IsLicenseExistByApplicationID(ApplicationID);
         }
 
+        public static int GetActiveLicenseIDByPersonID(int PersonID, int LicenseClassID)
+        {
+            return clsLicensesData.GetActiveLicenseIDByPersonID(PersonID, LicenseClassID);
+        }
+
         private bool _AddNewLicense()
         {
             this.LicenseID = clsLicensesData.AddNewLicense(this.ApplicationID, this.DriverID, this.LicenseClass,

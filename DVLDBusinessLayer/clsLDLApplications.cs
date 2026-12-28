@@ -181,6 +181,72 @@ namespace DVLDBusinessLayer
         {
             return clsLocalDrivingLicenseApplicationsData.GetPassedTestCountByLDLApplicationID(LDLApplicationID);
         }
+
+        public bool PassedAllTests()
+        {
+            return clsTests.PassedAllTests(this.LDLApplicationID);
+        }
+
+        public int GetActiveLicenseID()
+        {
+            return clsLicenses.GetActiveLicenseIDByPersonID(this.ApplicantPersonID, this.LicenseClassID);
+        }
+
+        public bool IsLicenseIssued()
+        {
+            return (GetActiveLicenseID() != -1);
+        }
+
+        public int IssueLicenseForTheFirstTime(string Notes, int CreatedByUserID)
+        {
+            int DriverID = -1;
+
+            clsDrivers Driver = clsDrivers.FindByPersonID(this.ApplicantPersonID);
+
+            if (Driver == null)
+            {
+                Driver = new clsDrivers();
+                Driver.PersonID = this.ApplicantPersonID;
+                Driver.CreatedByUserID = CreatedByUserID;
+
+                if (Driver.Save())
+                {
+                    DriverID = Driver.DriverID;
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+            else
+            {
+                DriverID = Driver.DriverID;
+            }
+
+            clsLicenses License = new clsLicenses();
+            License.ApplicationID = this.ApplicationID;
+            License.DriverID = DriverID;
+            License.LicenseClass = this.LicenseClassID;
+            License.IssueDate = DateTime.Now;
+            License.ExpirationDate = DateTime.Now.AddYears(this.LicenseClassesInfo.DefaultValidityLength);
+            License.Notes = Notes;
+            License.PaidFees = this.LicenseClassesInfo.ClassFees;
+            License.IsActive = true;
+            License.IssueReason = (byte)clsLicenses.enIssueReason.FirstTime;
+            License.CreatedByUserID = CreatedByUserID;
+
+            if (License.Save())
+            {
+                this.SetComplete();
+                return License.LicenseID;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
+
         public bool Save()
         {
             if (!base.Save())
