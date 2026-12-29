@@ -218,6 +218,53 @@ using System.Data.SqlClient;
             return isFound;
         }
 
+        public static bool GetLicenseInfoByDriverID(int DriverID, ref int LicenseID, ref int ApplicationID,
+             ref int LicenseClass, ref DateTime IssueDate, ref DateTime ExpirationDate,
+             ref string Notes, ref decimal PaidFees, ref bool IsActive, ref byte IssueReason, ref int CreatedByUserID)
+        {
+            bool isFound = false;
+
+            string query = "SELECT * FROM Licenses WHERE DriverID = @DriverID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@DriverID", DriverID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+
+                            LicenseID = (int)reader["LicenseID"];
+                            ApplicationID = (int)reader["ApplicationID"];
+                            LicenseClass = (int)reader["LicenseClass"];
+                            IssueDate = (DateTime)reader["IssueDate"];
+                            ExpirationDate = (DateTime)reader["ExpirationDate"];
+
+                            // Handle nullable Notes field
+                            Notes = reader["Notes"] != DBNull.Value ? (string)reader["Notes"] : string.Empty;
+
+                            PaidFees = Convert.ToDecimal(reader["PaidFees"]);
+                            IsActive = (bool)reader["IsActive"];
+                            IssueReason = (byte)reader["IssueReason"];
+                            CreatedByUserID = (int)reader["CreatedByUserID"];
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    isFound = false;
+                }
+            }
+
+            return isFound;
+        }
+
         public static int AddNewLicense(int ApplicationID, int DriverID, int LicenseClass,
                 DateTime IssueDate, DateTime ExpirationDate, string Notes,
                 decimal PaidFees, bool IsActive, byte IssueReason, int CreatedByUserID)

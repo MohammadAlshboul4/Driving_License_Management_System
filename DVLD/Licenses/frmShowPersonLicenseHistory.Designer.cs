@@ -1,6 +1,6 @@
 ﻿namespace DVLD.Licenses
 {
-    partial class frmLicenseHistory
+    partial class frmShowPersonLicenseHistory
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLicenseHistory));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmShowPersonLicenseHistory));
             this.lblTitle = new System.Windows.Forms.Label();
             this.pbPersonImage = new System.Windows.Forms.PictureBox();
             this.ctrlDriverLicenses1 = new DVLD.Licenses.Controls.ctrlDriverLicenses();

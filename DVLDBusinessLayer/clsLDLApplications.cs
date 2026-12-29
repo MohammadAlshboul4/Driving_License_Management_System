@@ -171,6 +171,36 @@ namespace DVLDBusinessLayer
             return clsLocalDrivingLicenseApplicationsData.IsLocalDrivingLicenseApplicationExist(LocalDrivingLicenseApplicationID);
         }
 
+        public static clsLDLApplications FindLDLApplicationDataByPersonID(int PersonID)
+        {
+            int lDLApplicationID = -1;
+            int applicationID = -1;
+            int licenseClassID = -1;
+
+            if (clsLocalDrivingLicenseApplicationsData.GetLocalDrivingLicenseApplicationInfoByPersonID(
+                PersonID, ref lDLApplicationID, ref applicationID, ref licenseClassID))
+            {
+                clsApplications baseApp = clsApplications.FindBaseApplication(applicationID);
+
+                if (baseApp != null)
+                {
+                    return new clsLDLApplications(
+                        lDLApplicationID,
+                        applicationID,
+                        licenseClassID,
+                        baseApp.ApplicantPersonID,
+                        baseApp.ApplicationDate,
+                        baseApp.ApplicationTypeID,
+                        baseApp.ApplicationStatus,
+                        baseApp.LastStatusDate,
+                        baseApp.PaidFees,
+                        baseApp.CreatedByUserID
+                    );
+                }
+            }
+
+            return null;
+        }
 
         public int GetTrailsOfLDLApplication(enTestType testType)
         {

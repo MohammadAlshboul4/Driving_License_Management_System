@@ -190,6 +190,46 @@ namespace DVLD_DataAccessLayer
             return isFound;
         }
 
+        public static bool GetLocalDrivingLicenseApplicationInfoByPersonID(int PersonID, ref int LocalDrivingLicenseApplicationID,
+    ref int ApplicationID, ref int LicenseClassID)
+        {
+            bool isFound = false;
+
+            string query = @"SELECT TOP 1 LocalDrivingLicenseApplications.*
+                     FROM LocalDrivingLicenseApplications
+                     INNER JOIN Applications
+                         ON LocalDrivingLicenseApplications.ApplicationID = Applications.ApplicationID
+                     WHERE Applications.ApplicantPersonID = @PersonID
+                     ORDER BY LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID DESC";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@PersonID", PersonID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+                            LocalDrivingLicenseApplicationID = (int)reader["LocalDrivingLicenseApplicationID"];
+                            ApplicationID = (int)reader["ApplicationID"];
+                            LicenseClassID = (int)reader["LicenseClassID"];
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    isFound = false;
+                }
+            }
+
+            return isFound;
+        }
+
         public static bool DeleteLDLApplication(int LocalDrivingLicenseApplicationID)
         {
             int RowsAffected = 0;

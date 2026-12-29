@@ -63,7 +63,6 @@
             this.dgvPeople.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPeople.Size = new System.Drawing.Size(1367, 338);
             this.dgvPeople.TabIndex = 0;
-          
             // 
             // contextMenuStrip1
             // 
@@ -83,7 +82,7 @@
             // 
             this.tsmShowDetails.Image = ((System.Drawing.Image)(resources.GetObject("tsmShowDetails.Image")));
             this.tsmShowDetails.Name = "tsmShowDetails";
-            this.tsmShowDetails.Size = new System.Drawing.Size(168, 28);
+            this.tsmShowDetails.Size = new System.Drawing.Size(186, 28);
             this.tsmShowDetails.Text = "Show Details";
             this.tsmShowDetails.Click += new System.EventHandler(this.tsmShowDetails_Click);
             // 
@@ -91,7 +90,7 @@
             // 
             this.tsmAddNewPerson.Image = ((System.Drawing.Image)(resources.GetObject("tsmAddNewPerson.Image")));
             this.tsmAddNewPerson.Name = "tsmAddNewPerson";
-            this.tsmAddNewPerson.Size = new System.Drawing.Size(168, 28);
+            this.tsmAddNewPerson.Size = new System.Drawing.Size(186, 28);
             this.tsmAddNewPerson.Text = "Add New Person";
             this.tsmAddNewPerson.Click += new System.EventHandler(this.tsmAddNewPerson_Click);
             // 
@@ -99,7 +98,7 @@
             // 
             this.tsmEdit.Image = ((System.Drawing.Image)(resources.GetObject("tsmEdit.Image")));
             this.tsmEdit.Name = "tsmEdit";
-            this.tsmEdit.Size = new System.Drawing.Size(168, 28);
+            this.tsmEdit.Size = new System.Drawing.Size(186, 28);
             this.tsmEdit.Text = "Edit";
             this.tsmEdit.Click += new System.EventHandler(this.tsmEdit_Click);
             // 
@@ -107,7 +106,7 @@
             // 
             this.tsmDelete.Image = ((System.Drawing.Image)(resources.GetObject("tsmDelete.Image")));
             this.tsmDelete.Name = "tsmDelete";
-            this.tsmDelete.Size = new System.Drawing.Size(168, 28);
+            this.tsmDelete.Size = new System.Drawing.Size(186, 28);
             this.tsmDelete.Text = "Delete";
             this.tsmDelete.Click += new System.EventHandler(this.tsmDelete_Click);
             // 
@@ -115,14 +114,14 @@
             // 
             this.tsmSendEmail.Image = ((System.Drawing.Image)(resources.GetObject("tsmSendEmail.Image")));
             this.tsmSendEmail.Name = "tsmSendEmail";
-            this.tsmSendEmail.Size = new System.Drawing.Size(168, 28);
+            this.tsmSendEmail.Size = new System.Drawing.Size(186, 28);
             this.tsmSendEmail.Text = "Send Email";
             // 
             // tsmPhoneCall
             // 
             this.tsmPhoneCall.Image = ((System.Drawing.Image)(resources.GetObject("tsmPhoneCall.Image")));
             this.tsmPhoneCall.Name = "tsmPhoneCall";
-            this.tsmPhoneCall.Size = new System.Drawing.Size(168, 28);
+            this.tsmPhoneCall.Size = new System.Drawing.Size(186, 28);
             this.tsmPhoneCall.Text = "Phone Call";
             // 
             // label1

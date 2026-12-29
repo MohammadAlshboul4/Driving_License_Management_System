@@ -33,6 +33,33 @@ namespace DVLDBusinessLayer
         public byte IssueReason { get; set; }
         public int CreatedByUserID { get; set; }
 
+        private clsLicenseClasses _LicenseClassInfo = null;
+
+        public clsLicenseClasses LicenseClassInfo
+        {
+            get
+            {
+                if (_LicenseClassInfo == null && this.LicenseClass != -1)
+                {
+                    _LicenseClassInfo = clsLicenseClasses.FindByID(this.LicenseClass);
+                }
+                return _LicenseClassInfo;
+            }
+        }
+        private clsDrivers _DriverInfo = null;
+
+        public clsDrivers DriverInfo
+        {
+            get
+            {
+                if(_DriverInfo == null && this.DriverID != -1)
+                {
+                    _DriverInfo = clsDrivers.FindByDriverID(this.DriverID);
+                }
+                return _DriverInfo;
+            }
+        }
+
         public clsLicenses()
         {
             this.LicenseID = -1;
@@ -46,6 +73,9 @@ namespace DVLDBusinessLayer
             this.IsActive = true;
             this.IssueReason = (byte)enIssueReason.FirstTime;
             this.CreatedByUserID = -1;
+
+            this._LicenseClassInfo = null;
+            this._DriverInfo = null;
 
             Mode = enMode.AddNew;
         }
@@ -65,6 +95,9 @@ namespace DVLDBusinessLayer
             this.IsActive = isActive;
             this.IssueReason = issueReason;
             this.CreatedByUserID = createdByUserID;
+
+            this._LicenseClassInfo = null;
+            this._DriverInfo = null;
 
             Mode = enMode.Update;
         }
@@ -133,6 +166,34 @@ namespace DVLDBusinessLayer
             if (isFound)
             {
                 return new clsLicenses(LicenseID, applicationID, driverID, licenseClass,
+                    issueDate, expirationDate, notes, paidFees, isActive, issueReason, createdByUserID);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public static clsLicenses FindLicenseByDriverID(int DriverID)
+        {
+            int LicenseID = -1;
+            int applicationID = -1;
+            int licenseClass = -1;
+            DateTime issueDate = DateTime.Now;
+            DateTime expirationDate = DateTime.Now;
+            string notes = string.Empty;
+            decimal paidFees = 0;
+            bool isActive = true;
+            byte issueReason = 0;
+            int createdByUserID = -1;
+
+            bool isFound = clsLicensesData.GetLicenseInfoByDriverID(DriverID, ref LicenseID, ref applicationID, 
+                ref licenseClass, ref issueDate, ref expirationDate, ref notes,
+                ref paidFees, ref isActive, ref issueReason, ref createdByUserID);
+
+            if (isFound)
+            {
+                return new clsLicenses(DriverID, LicenseID, applicationID, licenseClass,
                     issueDate, expirationDate, notes, paidFees, isActive, issueReason, createdByUserID);
             }
             else

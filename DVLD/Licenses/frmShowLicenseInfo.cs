@@ -12,16 +12,16 @@ namespace DVLD.Licenses
 {
     public partial class frmShowLicenseInfo : Form
     {
-        int _LDLApplicationID = -1;
-        public frmShowLicenseInfo(int LDLApplicationID)
+        int _LicenseID = -1;
+        public frmShowLicenseInfo(int LicenseID)
         {
             InitializeComponent();
-            _LDLApplicationID = LDLApplicationID;
+            _LicenseID = LicenseID;
         }
 
         private void frmShowLicenseInfo_Load(object sender, EventArgs e)
         {
-            if(!ctrlDriverLicenseInfo1.LoadData(_LDLApplicationID))
+            if(!ctrlDriverLicenseInfo1.LoadData(_LicenseID))
             {
                 MessageBox.Show("Failed Loading License Data for the this Application", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);

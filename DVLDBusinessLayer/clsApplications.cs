@@ -187,16 +187,43 @@ namespace DVLDBusinessLayer
 
 
         public bool Cancel()
-            {
-                return clsApplicationsData.UpdateStatus(this.ApplicationID, (int)enApplicationStatus.Cancelled);
-            }
+        {
+            return clsApplicationsData.UpdateStatus(this.ApplicationID, (int)enApplicationStatus.Cancelled);
+        }
 
-            public bool SetComplete()
-            {
-                return clsApplicationsData.UpdateStatus(this.ApplicationID, (int)enApplicationStatus.Completed);
-            }
+        public bool SetComplete()
+        {
+            return clsApplicationsData.UpdateStatus(this.ApplicationID, (int)enApplicationStatus.Completed);
+        }
 
-            public bool Save()
+        public static clsApplications FindApplicationByPersonID(int ApplicantPersonID)
+        {
+            int ApplicationID = -1;
+            DateTime ApplicationDate = DateTime.Now;
+            int ApplicationTypeID = -1;
+            int ApplicationStatus = 1;
+            DateTime LastStatusDate = DateTime.Now;
+            decimal PaidFees = 0;
+            int CreatedByUserID = -1;
+
+            bool IsFound = clsApplicationsData.GetApplicationInfoByPersonID
+            (
+                ApplicantPersonID, ref ApplicationID,
+                ref ApplicationDate, ref ApplicationTypeID,
+                ref ApplicationStatus, ref LastStatusDate,
+                ref PaidFees, ref CreatedByUserID
+            );
+
+            if (IsFound)
+                return new clsApplications(ApplicationID, ApplicantPersonID,
+                    ApplicationDate, ApplicationTypeID,
+                    (enApplicationStatus)ApplicationStatus, LastStatusDate,
+                    PaidFees, CreatedByUserID);
+            else
+                return null;
+        }
+
+        public bool Save()
             {
                 switch (Mode)
                 {

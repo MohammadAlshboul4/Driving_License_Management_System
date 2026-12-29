@@ -355,5 +355,46 @@ namespace DVLD_DataAccessLayer
             return ActiveApplicationID;
         }
 
+        public static bool GetApplicationInfoByPersonID(int ApplicantPersonID, ref int ApplicationID, ref DateTime ApplicationDate,
+    ref int ApplicationTypeID, ref int ApplicationStatus, ref DateTime LastStatusDate, ref decimal PaidFees, ref int CreatedByUserID)
+        {
+            bool IsFound = false;
+
+            string query = @"SELECT TOP 1 * FROM Applications 
+                     WHERE ApplicantPersonID = @ApplicantPersonID
+                     ORDER BY ApplicationID DESC";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            IsFound = true;
+
+                            ApplicationID = reader["ApplicationID"] != DBNull.Value ? Convert.ToInt32(reader["ApplicationID"]) : -1;
+                            ApplicationDate = reader["ApplicationDate"] != DBNull.Value ? Convert.ToDateTime(reader["ApplicationDate"]) : DateTime.MinValue;
+                            ApplicationTypeID = reader["ApplicationTypeID"] != DBNull.Value ? Convert.ToInt32(reader["ApplicationTypeID"]) : -1;
+                            ApplicationStatus = reader["ApplicationStatus"] != DBNull.Value ? Convert.ToInt32(reader["ApplicationStatus"]) : -1;
+                            LastStatusDate = reader["LastStatusDate"] != DBNull.Value ? Convert.ToDateTime(reader["LastStatusDate"]) : DateTime.MinValue;
+                            PaidFees = reader["PaidFees"] != DBNull.Value ? Convert.ToDecimal(reader["PaidFees"]) : 0;
+                            CreatedByUserID = reader["CreatedByUserID"] != DBNull.Value ? Convert.ToInt32(reader["CreatedByUserID"]) : -1;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    IsFound = false;
+                }
+            }
+
+            return IsFound;
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using DVLDBusinessLayer;
+﻿using DVLD.Licenses;
+using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,6 +15,8 @@ namespace DVLD.Drivers
     public partial class frmListDrivers : Form
     {
         DataTable _dtListDrivers;
+
+        clsLDLApplications _CurrentLDLApplication;
         public frmListDrivers()
         {
             InitializeComponent();
@@ -59,7 +62,7 @@ namespace DVLD.Drivers
             lblRecordsCount.Text = dgvDrivers.Rows.Count.ToString();
 
         }
-        void _RefreshLDLApplicationList()
+        void _RefreshDriverList()
         {
             _dtListDrivers = clsDrivers.GetAllDrivers();
 
@@ -145,12 +148,31 @@ namespace DVLD.Drivers
         private void frmListDrivers_Load(object sender, EventArgs e)
         {
             cbFilterBy.SelectedIndex = 0;
-            _RefreshLDLApplicationList();
+            _RefreshDriverList();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void showApplicationDetToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvDrivers.SelectedRows.Count > 0)
+            {
+                int personID = Convert.ToInt32(dgvDrivers.SelectedRows[0].Cells["PersonID"].Value);
+                Form frmShowDetails = new frmShowPersonInfo(personID);
+                frmShowDetails.ShowDialog();
+            }
+        }
+
+        private void tsmShowPersonLicenseHistroy_Click(object sender, EventArgs e)
+        {
+
+            int personID = Convert.ToInt32(dgvDrivers.SelectedRows[0].Cells["PersonID"].Value);
+        
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(personID);
+            frm.ShowDialog();
         }
     }
 }

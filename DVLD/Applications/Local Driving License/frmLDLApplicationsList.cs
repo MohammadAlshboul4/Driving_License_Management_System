@@ -430,20 +430,34 @@ namespace DVLD
         private void tsmShowLicense_Click(object sender, EventArgs e)
         {
             int ldlApplicationID = Convert.ToInt32(dgvLDLApplications.SelectedRows[0].Cells["LocalDrivingLicenseApplicationID"].Value);
-            frmShowLicenseInfo frm = new frmShowLicenseInfo(ldlApplicationID); 
-            frm.ShowDialog();
 
-            _RefreshLDLApplicationList();
+            int LicenseID = clsLDLApplications.FindLDLApplicationDataByLDLAppID(ldlApplicationID).GetActiveLicenseID();
+
+            if (LicenseID != -1)
+            {
+                frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+                frm.ShowDialog();
+
+            }
+            else
+            {
+                MessageBox.Show("No License Found!", "No License", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
 
         }
 
         private void tsmShowPersonHistroy_Click(object sender, EventArgs e)
         {
             int ldlApplicationID = Convert.ToInt32(dgvLDLApplications.SelectedRows[0].Cells["LocalDrivingLicenseApplicationID"].Value);
-            frmLicenseHistory frm = new frmLicenseHistory(ldlApplicationID);
+            clsLDLApplications CurrentLDLApplication =
+                clsLDLApplications.FindLDLApplicationDataByLDLAppID(ldlApplicationID);
+
+
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(CurrentLDLApplication.ApplicantPersonID);
             frm.ShowDialog();
 
-            _RefreshLDLApplicationList();
         }
 
     }

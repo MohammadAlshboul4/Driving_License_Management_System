@@ -17,12 +17,21 @@ namespace DVLD.Licenses.Controls
 {
     public partial class ctrlDriverLicenseInfo : UserControl
     {
+        private int _LicenseID;
+
         clsLicenses _CurrentLicense;
-        clsLicenseClasses _CurrentLicenseClasses;
 
-        clsLDLApplications _CurrentLDLApplication;
+        public int LicenseID
+        {
+            get { return _LicenseID; }
+        }
 
-        clsPerson _CurrentPerson;
+        public clsLicenses SelectedLicenseInfo
+        {
+
+            get { return _CurrentLicense; } 
+
+        }
 
         public ctrlDriverLicenseInfo()
         {
@@ -31,29 +40,10 @@ namespace DVLD.Licenses.Controls
 
 
 
-        public bool LoadData(int LDLApplicationID)
+        public bool LoadData(int LicenseID)
         {
-            _CurrentLDLApplication = clsLDLApplications.FindLDLApplicationDataByLDLAppID(LDLApplicationID);
 
-            if (_CurrentLDLApplication == null)
-            {
-                //MessageBox.Show("Didnt find LDLApplication!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            /////
-
-            _CurrentLicenseClasses = clsLicenseClasses.FindByID(_CurrentLDLApplication.LicenseClassID);
-
-            if (_CurrentLicenseClasses == null)
-            {
-                //MessageBox.Show("Didnt find LicenseClasses!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            /////
-
-            _CurrentLicense = clsLicenses.FindLicenseByApplicationID(_CurrentLDLApplication.ApplicationID);
+            _CurrentLicense = clsLicenses.FindLicenseByLicenseID(LicenseID);
 
             if (_CurrentLicense == null)
             {
@@ -63,27 +53,19 @@ namespace DVLD.Licenses.Controls
 
             /////
 
-            _CurrentPerson = clsPerson.GetPersonInfoByPersonID(_CurrentLDLApplication.ApplicantPersonID);
 
-            if (_CurrentPerson == null)
-            {
-                //MessageBox.Show("Didnt find Person!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-
-            lblClass.Text = _CurrentLicenseClasses.ClassName;
-            lblFullName.Text = _CurrentLDLApplication.ApplicantFullName; 
+            lblClass.Text = _CurrentLicense.LicenseClassInfo.ClassName;
+            lblFullName.Text = _CurrentLicense.DriverInfo.PersonInfo.FullName; 
             lblLicenseID.Text = _CurrentLicense.LicenseID.ToString();
-            lblNationalNo.Text = _CurrentPerson.NationalNo;
-            lblGender.Text = (_CurrentPerson.Gendor == 0) ? "Male" : "Female";
+            lblNationalNo.Text = _CurrentLicense.DriverInfo.PersonInfo.NationalNo;
+            lblGender.Text = (_CurrentLicense.DriverInfo.PersonInfo.Gendor == 0) ? "Male" : "Female";
             lblIssueDate.Text = clsFormat.DateToShort(_CurrentLicense.IssueDate);
             lblIssueReason.Text = ((clsLicenses.enIssueReason)_CurrentLicense.IssueReason).ToString(); 
             lblNotes.Text = string.IsNullOrEmpty(_CurrentLicense.Notes) ? "No Notes" : _CurrentLicense.Notes;
 
            
             lblIsActive.Text = _CurrentLicense.IsActive ? "Yes" : "No";
-            lblDateOfBirth.Text = clsFormat.DateToShort(_CurrentPerson.DateOfBirth);
+            lblDateOfBirth.Text = clsFormat.DateToShort(_CurrentLicense.DriverInfo.PersonInfo.DateOfBirth);
             lblDriverID.Text = _CurrentLicense.DriverID.ToString();
             lblExpirationDate.Text = clsFormat.DateToShort(_CurrentLicense.ExpirationDate);
             lblIsDetained.Text = "No"; // gonna change 
@@ -99,12 +81,12 @@ namespace DVLD.Licenses.Controls
         {
             pbPersonImage.ImageLocation = null;
 
-            if (_CurrentPerson.Gendor == 0)
+            if (_CurrentLicense.DriverInfo.PersonInfo.Gendor == 0)
                 pbPersonImage.Image = Resources.Male_512;
             else
                 pbPersonImage.Image = Resources.Female_512;
 
-            string ImagePath = _CurrentPerson.ImagePath;
+            string ImagePath = _CurrentLicense.DriverInfo.PersonInfo.ImagePath;
 
             if (!string.IsNullOrEmpty(ImagePath))
             {
